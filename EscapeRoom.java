@@ -111,15 +111,46 @@ public class EscapeRoom
    {
     score += game.pickupPrize();
    }
-      /* uncomment when user quits */
-      // play = false;
+   else if (input.equals("trap"))
+   {
+    if (game.isTrap(px, py))
+    {
+      score += game.springTrap(px, py);
     }
-
+    else
+    {
+      score -= 5;
+    }
+  }
+    else if (input.equals("help")|| input.equals("?"))
+    {
+      System.out.println("Possible commands");
+      System.out.println("right/r");
+      System.out.println("left/l");
+      System.out.println("up/u");
+      System.out.println("down/d");
+      System.out.println("jump/jr");
+      System.out.println("jumpleft/jl");
+      System.out.println("jumpup/ju");
+      System.out.println("jumpdown/jd");
+      System.out.println("help/?");
+      System.out.println("replay");
+      System.out.println("quit/q");
+    }
+    else if (input.equals("replay"))
+    {
+      System.out.println("Steps Taken: " + game.getSteps());
+      game.createBoard();
+    px = 0;
+    py = 0;
+    score = 0;
+    }
     score += game.endGame();
 
     System.out.println("score=" + score);
     System.out.println("steps=" + game.getSteps());
   }
+}
 }
 
         
