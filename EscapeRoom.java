@@ -14,22 +14,18 @@ import java.util.Scanner;
  */
 public class EscapeRoom
 {
-  if (input.equals("right")||input.equals("r"))
-   {
-    score+=game.moveRight();
-   }
-  else if (input.equals("left")||input.equals("l"))
-   {
-    score+=game.moveLeft();
-   }
-  else if (input.equals("up")||input.equals("u"))
-   {
-    score+=game.moveUp();
-   }
-  else if (input.equals("down")||input.equals("down"))
-   {
-    score+=game.moveDown();
-   }
+  /* TO-DO: Process game commands from user input:
+      right, left, up, down: move player size of move, m, if player try to go off grid or bump into wall, score decreases
+      jump over 1 space: player cannot jump over walls
+      pick up prize: score increases, if there is no prize, penalty
+      help: display all possible commands
+      end: reach the far right wall, score increase, game ends, if game ends without reaching far right wall, penalty
+      replay: shows number of player steps and resets the board, player or another player can play the same board
+      
+      if player land on a trap, spring a trap to increase score: the program must first check if there is a trap, if none exists, penalty
+      Note that you must adjust the score with any method that returns a score
+      Optional: create a custom image for player - use the file player.png on disk
+    */
 
   public static void main(String[] args) 
   {      
@@ -53,6 +49,8 @@ public class EscapeRoom
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
     "pickup", "p", "quit", "q", "replay", "help", "?"};
+
+    
   
     // set up game
     boolean play = true;
@@ -64,7 +62,22 @@ public class EscapeRoom
       String input = UserInput.getValidInput(validCommands);
 
 	    /* process user commands*/
-    
+      if (input.equals("right")||input.equals("r"))
+   {
+    score+=game.moveRight();
+   }
+  else if (input.equals("left")||input.equals("l"))
+   {
+    score+=game.moveLeft();
+   }
+  else if (input.equals("up")||input.equals("u"))
+   {
+    score+=game.moveUp();
+   }
+  else if (input.equals("down")||input.equals("down"))
+   {
+    score+=game.moveDown();
+   }
       /* uncomment when user quits */
       // play = false;
     }
