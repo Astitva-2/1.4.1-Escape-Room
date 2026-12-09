@@ -64,19 +64,23 @@ public class EscapeRoom
 	    /* process user commands*/
       if (input.equals("right")||input.equals("r"))
    {
-    score+=game.moveRight();
+    px += m; 
+    score += game.movePlayer(px, py);
    }
   else if (input.equals("left")||input.equals("l"))
    {
-    score+=game.moveLeft();
+    px -= m;
+    score += game.movePlayer(px, py);
    }
   else if (input.equals("up")||input.equals("u"))
    {
-    score+=game.moveUp();
+    py -= m;
+    score += game.movePlayer(px, py);
    }
-  else if (input.equals("down")||input.equals("down"))
+  else if (input.equals("down")||input.equals("d"))
    {
-    score+=game.moveDown();
+    py += m;
+    score += game.movePlayer(px, py);
    }
       /* uncomment when user quits */
       // play = false;
