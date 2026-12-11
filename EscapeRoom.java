@@ -145,12 +145,21 @@ public class EscapeRoom
     py = 0;
     score = 0;
     }
+
+    else if (input.equals("quit") || input.equals("q")) {
+      play = false;
+    }
+  }
+
     score += game.endGame();
 
+    System.out.println("Game over");
     System.out.println("score=" + score);
     System.out.println("steps=" + game.getSteps());
+
+    in.close();
   }
 }
-}
+
 
         
