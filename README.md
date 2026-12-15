@@ -19,3 +19,10 @@ Day 3: We worked on the rest of the features like picking up the prize, placing 
 Day 4: We worked on debugging the code for moving left,right,down and up because whenever we would the character would either not move or not work correctly. 
 
 <img width="325" height="261" alt="image" src="https://github.com/user-attachments/assets/787eabc4-863f-4245-bf65-a8231979b5ca" />
+
+Video:
+
+https://drive.google.com/file/d/1bwbn2G5dUMhK7-8d2S6ElYmeQDUuFUMp/view?usp=sharing
+
+
+
